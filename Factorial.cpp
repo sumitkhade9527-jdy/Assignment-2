@@ -1,6 +1,8 @@
 #include<iostream>
 #include<cmath>
 
+long long factorial(int n);
+
 int main(){
     int n;
     std::cout << "Enter a number : ";
@@ -10,11 +12,21 @@ int main(){
 
     }
     else{
-        long long factorial = 1;
-        for(int i = 1; i <=n ; i++){
-            factorial  = factorial * i;
-        }
-        std::cout << "Factorial of " << n << " is " << factorial;
+        long long result = factorial(n);
+        std::cout << "Factorial of " << n << " is " << result;
     }
     return 0;
+}
+long long factorial(int n){
+    long long fact = 1;
+    if(n==0 || n==1){
+        return 1;
+    }
+    else{
+
+        for(int i=1; i <=n ; i++){
+           fact = fact * (i);
+        }
+        return fact;
+    }
 }
